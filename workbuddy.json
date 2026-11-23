@@ -1,6 +1,6 @@
 {
-  "display_name": "易班考试",
-  "display_name_en": "Yiban Exam",
-  "description_zh": "依据学生手册等本地资料，自动完成优课／易班在线考试（exam.yooc.me）网页上的选择题，逐题标注资料条款依据并全量复验；只作答，不代交卷。",
-  "description_en": "Auto-answer multiple-choice questions in Yooc / Yiban online exams from your local reference docs, cite the source clause for every answer, and verify the whole paper. Fills answers only - never submits."
+  "display_name": "易班",
+  "display_name_en": "Yiban",
+  "description_zh": "易班优课（yooc.me）课群任务与在线考试的全流程：专题课程刷完成、智信论坛回复点赞、学习文库下载、在线考核按资料作答、课群投票提交、在线作业提交。基于用户已登录的浏览器执行，不代交卷。",
+  "description_en": "End-to-end playbook for YOOC (yooc.me) course-group tasks - courses, forum reply/like, document download, online exam answering, survey voting and homework submission - driven through the user's logged-in browser. Never submits an exam on the user's behalf."
 }
