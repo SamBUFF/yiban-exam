@@ -1,6 +1,6 @@
 ---
 name: 易班
-description: 易班优课（yooc.me）课群任务与在线考试的总入口。用户给出课群链接或"做完这套课程/论坛/文库/考试/问卷/作业"时使用：专题课程刷完成、智信论坛回复+点赞、学习文库下载、在线考核按资料作答、课群投票提交、在线作业提交。触发场景：优课课群任务清单、易班课群六大板块、根据资料答优课考试。
+description: 易班优课（yooc.me）课群任务与在线考试的总入口。用户给出课群链接或要求「做完易班课群任务」「刷易班专题课程」「帮我答优课在线考试」「做完这套课程/论坛/文库/考试/问卷/作业」时使用：专题课程刷完成、智信论坛回复+点赞、学习文库下载、在线考核按资料作答（不代交卷）、课群投票提交、在线作业提交。触发场景：优课课群任务清单、易班课群六大板块、根据资料答优课考试。
 description_zh: 易班优课课群六大板块（课程/论坛/文库/考试/问卷/作业）与在线考试作答的全流程技能，基于用户已登录的浏览器执行，凡不可逆操作先询问。
 description_en: End-to-end playbook for YOOC (yooc.me) course-group tasks and online exams, driven through the user's logged-in browser.
 agent_created: true
@@ -28,11 +28,21 @@ agent_created: true
 ### 0.1 CDP 代理常驻
 
 ```bash
-node "C:/Users/BUFF/.workbuddy/skills/web-access/scripts/check-deps.mjs"; echo KEEPER; node -e "setInterval(function(){},60000)"
+# 按实际安装的 skills 目录替换（如 ~/.workbuddy/skills、~/.claude/skills、~/.gemini/config/skills、~/.dsh/skills）
+node "$HOME/.workbuddy/skills/web-access/scripts/check-deps.mjs"; echo KEEPER; node -e "setInterval(function(){},60000)"
 ```
 
-`run_in_background: true` 跑这条，否则 proxy 随 shell 回收，下一次请求就 `upstream connect failed 10061`。
+`run_in_background: true` 跑这条，否则 Windows 下 proxy 会随 shell 回收，下一次请求就 `upstream connect failed 10061`。
 判定：**另一次独立 Bash 调用**里 `curl -s http://localhost:3456/targets` 也能返回列表。
+
+常见运行时路径参考（动手前先确认实际存在的目录，不要凭猜）：
+
+| 环境 | 本 Skill (`$SK`) | `web-access` (`$WA`) |
+|---|---|---|
+| WorkBuddy | `~/.workbuddy/skills/yiban` | `~/.workbuddy/skills/web-access` |
+| Claude Code | `~/.claude/skills/yiban` | `~/.claude/skills/web-access` |
+| Antigravity | `~/.gemini/config/skills/yiban` | `~/.gemini/config/skills/web-access` |
+| DSH / DeepSeek Harness | `~/.dsh/skills/yiban` | `~/.dsh/skills/web-access` |
 
 ### 0.2 登录优课（最容易卡住的一步）
 
